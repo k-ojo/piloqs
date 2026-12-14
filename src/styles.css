@@ -177,3 +177,13 @@ td{font-size:12px;color:var(--muted);padding:14px 15px;border-top:1px solid var(
   .result-card{padding:0 14px 20px}.result-actions{flex-direction:column}
 }
 @media(max-width:420px){.topic-grid{grid-template-columns:1fr}}
+
+/* Practice mode */
+.practice-all{margin-bottom:16px}
+button.topic-card{font:inherit;color:inherit;text-align:left}
+.option:disabled{opacity:1;cursor:default}.option:disabled:not(.correct):not(.incorrect):hover{border-color:var(--line)}
+.option.correct,.option.correct:hover{border-color:#1f7a3a;background:#dcefdc}
+.option.incorrect,.option.incorrect:hover{border-color:#b23a20;background:#f9ddd5}
+.feedback{margin-top:16px;padding:15px;border-radius:10px;font-size:14px;border-left:6px solid}
+.feedback p{margin:6px 0 0;line-height:1.6;font-size:13px}
+.feedback.good{background:#dcefdc;border-color:#1f7a3a}.feedback.bad{background:#f9ddd5;border-color:#b23a20}

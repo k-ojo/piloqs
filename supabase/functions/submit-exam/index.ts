@@ -5,6 +5,8 @@ const cors = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
+// Extra time for the automatic time-up submission to reach the server.
+const GRACE_MS = 30_000;
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
@@ -23,7 +25,7 @@ Deno.serve(async (req) => {
     const { data: attempt, error: aError } = await db.from("attempts").select("*,exams(name,pass_mark)").eq("id", attempt_id).maybeSingle();
     if (aError || !attempt) return json({ error: "Attempt not found." }, 404);
     if (attempt.status !== "started") return json({ error: "This attempt has already been submitted." }, 409);
-    if (Date.now() > new Date(attempt.expires_at).getTime()) {
+    if (Date.now() > new Date(attempt.expires_at).getTime() + GRACE_MS) {
       await db.from("attempts").update({ status: "expired" }).eq("id", attempt_id);
       return json({ error: "The exam time has expired." }, 410);
     }

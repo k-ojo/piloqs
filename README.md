@@ -12,6 +12,10 @@ A React + Vite examination portal for 100 practical C++ data-structure MCQs. The
 - CSV/JSON-compatible results export (JSON file).
 - Responsive black, espresso-brown and warm-paper interface.
 
+## Practice mode
+
+Untimed questions with instant feedback, read from `src/practice-questions.json` (same format as `private/questions.json`). Everything in that file, answers included, is public on the deployed site.
+
 ## Local development
 
 1. Install Node.js 20 or later.
