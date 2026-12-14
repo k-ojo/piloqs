@@ -7,3 +7,5 @@ dist
 # Private answer key / seed data: never commit this file to a public repository
 private/questions.json
 supabase/.temp/
+
+package-lock.json
