@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+.DS_Store
+
+# Private answer key / seed data: never commit this file to a public repository
+private/questions.json
