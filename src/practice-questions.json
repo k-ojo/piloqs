@@ -1,0 +1,452 @@
+[
+ {
+  "id": 1,
+  "topic": "Arrays",
+  "difficulty": "Easy",
+  "code": "int a[] = {2, 4, 6, 8};\nstd::cout << a[2];",
+  "prompt": "What does this code print?",
+  "options": [
+   "2",
+   "4",
+   "6",
+   "8"
+  ],
+  "answer": 2,
+  "explanation": "Indexes start at 0, so a[2] is the third element, 6."
+ },
+ {
+  "id": 2,
+  "topic": "Arrays",
+  "difficulty": "Medium",
+  "code": null,
+  "prompt": "What is the time complexity of inserting at the front of a std::vector with n elements?",
+  "options": [
+   "O(n)",
+   "O(1)",
+   "O(log n)",
+   "O(n log n)"
+  ],
+  "answer": 0,
+  "explanation": "Every existing element has to shift one place to the right."
+ },
+ {
+  "id": 3,
+  "topic": "Pointers",
+  "difficulty": "Easy",
+  "code": "int a[] = {10, 20, 30};\nint* p = a;\nstd::cout << *(p + 1);",
+  "prompt": "What does this code print?",
+  "options": [
+   "10",
+   "30",
+   "11",
+   "20"
+  ],
+  "answer": 3,
+  "explanation": "p + 1 points to the second element, and * reads its value."
+ },
+ {
+  "id": 4,
+  "topic": "Pointers",
+  "difficulty": "Medium",
+  "code": "int x = 5;\nint* p = &x;\nint*& r = p;\n*r = 9;\nstd::cout << x;",
+  "prompt": "What does this code print?",
+  "options": [
+   "5",
+   "9",
+   "6",
+   "The address of x"
+  ],
+  "answer": 1,
+  "explanation": "r refers to p, which points to x. Assigning through *r therefore changes x."
+ },
+ {
+  "id": 5,
+  "topic": "Complexity",
+  "difficulty": "Easy",
+  "code": null,
+  "prompt": "What is the time complexity of binary search on a sorted array?",
+  "options": [
+   "O(log n)",
+   "O(1)",
+   "O(n)",
+   "O(n log n)"
+  ],
+  "answer": 0,
+  "explanation": "Each comparison halves the range still to be searched."
+ },
+ {
+  "id": 6,
+  "topic": "Complexity",
+  "difficulty": "Medium",
+  "code": "for (int i = 1; i < n; i *= 2)\n    for (int j = 0; j < i; ++j)\n        ++count;",
+  "prompt": "How often does the inner statement run, in Big-O terms?",
+  "options": [
+   "O(n log n)",
+   "O(n²)",
+   "O(n)",
+   "O(log n)"
+  ],
+  "answer": 2,
+  "explanation": "The inner loop runs 1 + 2 + 4 + ... times in total, up to less than n. That sum is below 2n, so it is O(n)."
+ },
+ {
+  "id": 7,
+  "topic": "Linked Lists",
+  "difficulty": "Easy",
+  "code": null,
+  "prompt": "What does it take to insert a node at the head of a singly linked list?",
+  "options": [
+   "Shifting every node",
+   "O(1) pointer updates",
+   "Traversing to the tail",
+   "Sorting the list"
+  ],
+  "answer": 1,
+  "explanation": "Point the new node at the old head, then move head to the new node."
+ },
+ {
+  "id": 8,
+  "topic": "Linked Lists",
+  "difficulty": "Medium",
+  "code": null,
+  "prompt": "Two pointers start at the head; slow moves one step and fast moves two. What happens if the list has a cycle?",
+  "options": [
+   "fast reaches nullptr",
+   "slow overtakes the tail and stops",
+   "The list is reversed",
+   "slow and fast eventually meet"
+  ],
+  "answer": 3,
+  "explanation": "Inside a cycle, fast gains one node on slow at every step, so they must meet."
+ },
+ {
+  "id": 9,
+  "topic": "Stacks",
+  "difficulty": "Easy",
+  "code": "std::stack<int> s;\ns.push(1); s.push(2); s.push(3);\nstd::cout << s.top();",
+  "prompt": "What does this code print?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "0"
+  ],
+  "answer": 2,
+  "explanation": "A stack is last in, first out, so top() is the last value pushed."
+ },
+ {
+  "id": 10,
+  "topic": "Stacks",
+  "difficulty": "Medium",
+  "code": null,
+  "prompt": "Which data structure is the natural choice for checking that brackets are balanced?",
+  "options": [
+   "Stack",
+   "Queue",
+   "Heap",
+   "Hash set"
+  ],
+  "answer": 0,
+  "explanation": "The most recently opened bracket must be closed first, which is last in, first out."
+ },
+ {
+  "id": 11,
+  "topic": "Queues",
+  "difficulty": "Easy",
+  "code": "std::queue<int> line;\nline.push(1); line.push(2); line.push(3);\nstd::cout << line.front();",
+  "prompt": "What does this code print?",
+  "options": [
+   "2",
+   "3",
+   "0",
+   "1"
+  ],
+  "answer": 3,
+  "explanation": "A queue is first in, first out, so front() is the first value pushed."
+ },
+ {
+  "id": 12,
+  "topic": "Queues",
+  "difficulty": "Medium",
+  "code": null,
+  "prompt": "In a circular queue stored in an array of size cap, how do you advance the rear index?",
+  "options": [
+   "rear + 1",
+   "(rear + 1) % cap",
+   "rear % cap + 1",
+   "(rear - 1) % cap"
+  ],
+  "answer": 1,
+  "explanation": "The modulo wraps the index back to 0 after the last slot."
+ },
+ {
+  "id": 13,
+  "topic": "Trees",
+  "difficulty": "Easy",
+  "code": null,
+  "prompt": "Which traversal of a binary search tree visits the keys in ascending order?",
+  "options": [
+   "Inorder",
+   "Preorder",
+   "Postorder",
+   "Level order"
+  ],
+  "answer": 0,
+  "explanation": "Inorder visits the left subtree (smaller keys), the node, then the right subtree (larger keys)."
+ },
+ {
+  "id": 14,
+  "topic": "Trees",
+  "difficulty": "Medium",
+  "code": null,
+  "prompt": "What is the worst-case search time in a binary search tree that is not self-balancing?",
+  "options": [
+   "O(1)",
+   "O(log n)",
+   "O(n)",
+   "O(n²)"
+  ],
+  "answer": 2,
+  "explanation": "Inserting sorted keys produces a chain, so a search may visit every node."
+ },
+ {
+  "id": 15,
+  "topic": "Heaps",
+  "difficulty": "Easy",
+  "code": "std::priority_queue<int> h;\nh.push(4); h.push(9); h.push(1); h.push(7);\nstd::cout << h.top();",
+  "prompt": "What does this code print?",
+  "options": [
+   "1",
+   "9",
+   "4",
+   "7"
+  ],
+  "answer": 1,
+  "explanation": "std::priority_queue is a max-heap by default, so top() is the largest value."
+ },
+ {
+  "id": 16,
+  "topic": "Heaps",
+  "difficulty": "Medium",
+  "code": null,
+  "prompt": "In a binary heap stored in a 0-based array, where is the left child of the node at index i?",
+  "options": [
+   "2i",
+   "2i + 2",
+   "(i - 1) / 2",
+   "2i + 1"
+  ],
+  "answer": 3,
+  "explanation": "The children are at 2i + 1 and 2i + 2. The parent is at (i - 1) / 2."
+ },
+ {
+  "id": 17,
+  "topic": "Graphs",
+  "difficulty": "Easy",
+  "code": null,
+  "prompt": "Which traversal finds the shortest path, by number of edges, in an unweighted graph?",
+  "options": [
+   "Depth-first search",
+   "Inorder traversal",
+   "Breadth-first search",
+   "Heap sort"
+  ],
+  "answer": 2,
+  "explanation": "BFS visits vertices in order of their distance from the start."
+ },
+ {
+  "id": 18,
+  "topic": "Graphs",
+  "difficulty": "Medium",
+  "code": null,
+  "prompt": "How much memory does an adjacency matrix use for V vertices and E edges?",
+  "options": [
+   "O(V²)",
+   "O(V)",
+   "O(E)",
+   "O(V + E)"
+  ],
+  "answer": 0,
+  "explanation": "It has one cell for every ordered pair of vertices, however many edges exist."
+ },
+ {
+  "id": 19,
+  "topic": "Searching",
+  "difficulty": "Easy",
+  "code": null,
+  "prompt": "What must be true of the data before you can use binary search?",
+  "options": [
+   "It has no duplicates",
+   "Its size is a power of two",
+   "It is stored in a linked list",
+   "It is sorted"
+  ],
+  "answer": 3,
+  "explanation": "Binary search discards half the range based on order."
+ },
+ {
+  "id": 20,
+  "topic": "Searching",
+  "difficulty": "Medium",
+  "code": null,
+  "prompt": "Which line safely computes the middle index when low and high are large ints (0 <= low <= high)?",
+  "options": [
+   "(low + high) / 2",
+   "low + (high - low) / 2",
+   "high - low / 2",
+   "(low * high) / 2"
+  ],
+  "answer": 1,
+  "explanation": "low + high can overflow. The difference high - low cannot."
+ },
+ {
+  "id": 21,
+  "topic": "Sorting",
+  "difficulty": "Easy",
+  "code": null,
+  "prompt": "What is the worst-case time complexity of merge sort?",
+  "options": [
+   "O(n log n)",
+   "O(n)",
+   "O(n²)",
+   "O(log n)"
+  ],
+  "answer": 0,
+  "explanation": "There are about log n levels of splitting, and merging each level costs O(n)."
+ },
+ {
+  "id": 22,
+  "topic": "Sorting",
+  "difficulty": "Medium",
+  "code": null,
+  "prompt": "Which of these sorting algorithms is stable in its standard form?",
+  "options": [
+   "Quicksort",
+   "Heap sort",
+   "Insertion sort",
+   "Selection sort"
+  ],
+  "answer": 2,
+  "explanation": "Insertion sort never moves an element past an equal one."
+ },
+ {
+  "id": 23,
+  "topic": "Recursion",
+  "difficulty": "Easy",
+  "code": "#include <iostream>\nint sum(int n) { return n == 0 ? 0 : n + sum(n - 1); }\nint main() { std::cout << sum(4); }",
+  "prompt": "What does this code print?",
+  "options": [
+   "4",
+   "10",
+   "24",
+   "0"
+  ],
+  "answer": 1,
+  "explanation": "sum(4) = 4 + 3 + 2 + 1 + 0 = 10."
+ },
+ {
+  "id": 24,
+  "topic": "Recursion",
+  "difficulty": "Medium",
+  "code": "#include <iostream>\nvoid f(int n) {\n    if (n == 0) return;\n    std::cout << n;\n    f(n - 1);\n}\nint main() { f(3); }",
+  "prompt": "What does this code print?",
+  "options": [
+   "123",
+   "3210",
+   "111",
+   "321"
+  ],
+  "answer": 3,
+  "explanation": "Each call prints n before recursing, so the digits come out in descending order."
+ },
+ {
+  "id": 25,
+  "topic": "STL",
+  "difficulty": "Easy",
+  "code": "std::set<int> s = {3, 1, 3, 2, 1};\nstd::cout << s.size();",
+  "prompt": "What does this code print?",
+  "options": [
+   "4",
+   "5",
+   "3",
+   "1"
+  ],
+  "answer": 2,
+  "explanation": "std::set keeps one copy of each value: 1, 2 and 3."
+ },
+ {
+  "id": 26,
+  "topic": "STL",
+  "difficulty": "Medium",
+  "code": "std::map<std::string, int> m;\nint v = m[\"a\"];\nstd::cout << m.size();",
+  "prompt": "What does this code print?",
+  "options": [
+   "1",
+   "0",
+   "2",
+   "It does not compile"
+  ],
+  "answer": 0,
+  "explanation": "operator[] inserts a missing key with a value of 0, so the map now has one element."
+ },
+ {
+  "id": 27,
+  "topic": "Debugging",
+  "difficulty": "Easy",
+  "code": "int a[3] = {1, 2, 3};\nfor (int i = 0; i <= 3; ++i)\n    std::cout << a[i];",
+  "prompt": "What is wrong with this loop?",
+  "options": [
+   "It skips the first element",
+   "It never ends",
+   "Nothing is wrong",
+   "It reads past the end of the array"
+  ],
+  "answer": 3,
+  "explanation": "The last valid index is 2, but i <= 3 also reads a[3]."
+ },
+ {
+  "id": 28,
+  "topic": "Debugging",
+  "difficulty": "Medium",
+  "code": "int* p = new int(5);\ndelete p;\nstd::cout << *p;",
+  "prompt": "What is the problem with this code?",
+  "options": [
+   "Memory leak only",
+   "Use after free",
+   "Missing return type",
+   "p was never initialised"
+  ],
+  "answer": 1,
+  "explanation": "*p is read after delete has released the memory, which is undefined behaviour."
+ },
+ {
+  "id": 29,
+  "topic": "Mixed",
+  "difficulty": "Easy",
+  "code": null,
+  "prompt": "Which container gives average O(1) lookup by key?",
+  "options": [
+   "std::unordered_map",
+   "std::map",
+   "std::list",
+   "std::vector"
+  ],
+  "answer": 0,
+  "explanation": "It is a hash table. std::map is a tree with O(log n) lookup."
+ },
+ {
+  "id": 30,
+  "topic": "Mixed",
+  "difficulty": "Medium",
+  "code": null,
+  "prompt": "Which data structure fits an \"undo\" feature best?",
+  "options": [
+   "Queue",
+   "Min-heap",
+   "Stack",
+   "Graph"
+  ],
+  "answer": 2,
+  "explanation": "Undo reverses the most recent action first."
+ }
+]
